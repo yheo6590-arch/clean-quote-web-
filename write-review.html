@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#6334E3" />
+<title>✍️ 후기 남기기 | 위즈영 입주·이사청소</title>
+<meta name="description" content="위즈영 입주·이사청소를 이용해 주신 고객님의 솔직한 후기를 남겨 주세요. 확인 후 ⭐ 만족후기 페이지에 게시됩니다." />
+<meta property="og:title" content="✍️ 후기 남기기 | 위즈영 만족후기" />
+<meta property="og:description" content="위즈영을 이용해 주신 고객님의 솔직한 후기를 들려주세요. 확인 후 ⭐ 만족후기 페이지에 올라갑니다." />
+<meta property="og:image" content="https://yheo6590-arch.github.io/clean-quote-web-/og-card.jpg" />
+<meta property="og:url" content="https://yheo6590-arch.github.io/clean-quote-web-/write-review.html" />
+<link rel="icon" type="image/png" href="logo-sm.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --accent: #6334E3;
+    --accent-dark: #4A1EC7;
+    --accent-soft: #F3EEFF;
+    --text: #1B1826;
+    --muted: #6C667A;
+    --line: #E8E4F2;
+    --bg: #F8F7FC;
+    --err-bg: #FFF0F2;
+    --err-text: #B4233D;
+    --warn-bg: #FFF6E6;
+    --warn-text: #8C5A00;
+    --ok-bg: #EEFBF3;
+    --ok-text: #157347;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg); color: var(--text);
+  }
+  .shell {
+    max-width: 480px; min-height: 100svh; margin: 0 auto; background: #fff;
+    box-shadow: 0 0 36px rgba(27,24,38,.05);
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.96);
+    border-bottom: 1px solid #f0edf6; backdrop-filter: blur(8px);
+    height: 54px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .back {
+    width: 34px; height: 34px; border: 0; background: transparent; font-size: 26px;
+    color: var(--text); display: inline-flex; align-items: center; justify-content: center;
+    text-decoration: none;
+  }
+  .top-title { font-size: 16px; font-weight: 800; color: var(--text); }
+  .top-brand {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
+    font-weight: 700; color: var(--accent); text-decoration: none;
+  }
+  .hero {
+    padding: 30px 22px 20px; text-align: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f6f2ff 100%);
+  }
+  .hero h1 { margin: 0; font-size: 22px; line-height: 1.4; font-weight: 800; letter-spacing: -.02em; }
+  .hero h1 .hl { color: var(--accent); }
+  .hero p { margin: 10px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+  .form { padding: 20px 20px 34px; }
+  .field { margin-bottom: 18px; }
+  .field > label {
+    display: block; font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 8px;
+  }
+  .req { color: var(--accent); font-weight: 800; }
+  input[type="text"], textarea {
+    width: 100%; padding: 14px 15px; border-radius: 14px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--text);
+    font-size: 16px; font-family: inherit; line-height: 1.45; outline: none;
+    -webkit-appearance: none; appearance: none;
+  }
+  input[type="text"] { min-height: 52px; }
+  textarea { min-height: 128px; resize: vertical; }
+  input[type="text"]::placeholder, textarea::placeholder { color: #A9A3BC; }
+  input[type="text"]:focus, textarea:focus { border-color: var(--accent); }
+  .field.invalid input[type="text"], .field.invalid textarea { border-color: #E0778A; }
+
+  .hint {
+    margin-top: 7px; font-size: 12.5px; line-height: 1.45; color: var(--accent-dark);
+    background: var(--accent-soft); border-radius: 10px; padding: 8px 11px; font-weight: 600;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    min-height: 46px; padding: 0 14px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--text);
+    font-size: 14.5px; font-weight: 700; font-family: inherit; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .chip:active { transform: scale(.98); }
+  .chip.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+
+  .rating { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .rate {
+    min-height: 82px; padding: 12px 6px; border-radius: 16px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    font-size: 14px; font-weight: 800; font-family: inherit; cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s;
+  }
+  .rate .emo { font-size: 24px; line-height: 1; }
+  .rate:active { transform: scale(.98); }
+  .rate.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+
+  .note {
+    padding: 12px 14px; border-radius: 12px; font-size: 13.5px; line-height: 1.5; margin: 0 0 14px;
+    font-weight: 600;
+  }
+  .note.err { background: var(--err-bg); color: var(--err-text); }
+  .note.warn { background: var(--warn-bg); color: var(--warn-text); }
+
+  .submit {
+    width: 100%; min-height: 56px; border: 0; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 16.5px; font-weight: 800;
+    font-family: inherit; cursor: pointer; margin-top: 4px;
+  }
+  .submit:active { background: var(--accent-dark); }
+  .submit:disabled { background: #DCD8E8; cursor: default; }
+
+  .foot-note { margin: 14px 0 0; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+  .foot-note a { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+  /* 완료 화면 */
+  .done-wrap { padding: 34px 20px 40px; }
+  .done-hero {
+    background: var(--ok-bg); border: 1.5px solid #BFE8D1; border-radius: 18px;
+    padding: 26px 18px; text-align: center; margin-bottom: 18px;
+  }
+  .done-hero .check {
+    width: 58px; height: 58px; border-radius: 50%; background: #1FAF63; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 900;
+    margin-bottom: 12px;
+  }
+  .done-hero .title { font-size: 19px; font-weight: 800; color: var(--ok-text); line-height: 1.4; }
+  .done-hero .desc { font-size: 14.5px; color: #2C6B4B; margin-top: 8px; line-height: 1.55; }
+  .done-summary {
+    background: var(--accent-soft); border-radius: 16px; padding: 14px 16px; margin-bottom: 20px;
+    font-size: 13.5px; color: var(--accent-dark); line-height: 1.55; font-weight: 600; text-align: center;
+  }
+  .cta {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 54px; border-radius: 999px; background: var(--accent); color: #fff;
+    font-size: 16px; font-weight: 800; text-decoration: none;
+  }
+  .cta:active { background: var(--accent-dark); }
+  .cta-sec {
+    display: flex; align-items: center; justify-content: center; width: 100%;
+    min-height: 50px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: #fff; color: var(--text); font-size: 15px; font-weight: 700; text-decoration: none;
+    margin-top: 10px;
+  }
+  .cta-sec:active { background: var(--bg); }
+  .done-foot { margin-top: 22px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .done-foot a { color: var(--accent); font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="back" href="reviews.html" aria-label="만족후기로 돌아가기">‹</a>
+    <div class="top-title">✍️ 후기 남기기</div>
+    <a class="top-brand" href="./">위즈영</a>
+  </header>
+
+  <main id="formView">
+    <section class="hero">
+      <h1>위즈영과 함께한<br /><span class="hl">솔직한 후기</span>를 들려주세요</h1>
+      <p>남겨 주신 후기는 확인 후 ⭐ 만족후기 페이지에 올라갑니다.</p>
+    </section>
+
+    <form class="form" id="reviewForm" novalidate autocomplete="off">
+      <div class="field" id="f-region">
+        <label for="region">지역(시/구) <span class="req">*</span></label>
+        <input id="region" name="region" type="text" placeholder="예: 서울 송파구" maxlength="30" enterkeyhint="next" />
+      </div>
+
+      <div class="field" id="f-building">
+        <label>건물 유형 <span class="req">*</span></label>
+        <div class="chips" id="buildingChips" role="group" aria-label="건물 유형 선택">
+          <button type="button" class="chip" data-val="아파트">🏢 아파트</button>
+          <button type="button" class="chip" data-val="오피스텔">🏬 오피스텔</button>
+          <button type="button" class="chip" data-val="빌라·다세대">🏘️ 빌라·다세대</button>
+          <button type="button" class="chip" data-val="단독주택">🏠 단독주택</button>
+          <button type="button" class="chip" data-val="사무실">💼 사무실</button>
+          <button type="button" class="chip" data-val="상가">🏪 상가</button>
+        </div>
+      </div>
+
+      <div class="field" id="f-py">
+        <label for="py">평수 <span class="req">*</span></label>
+        <input id="py" name="py" type="text" placeholder="예: 25평" maxlength="12" enterkeyhint="next" />
+      </div>
+
+      <div class="field" id="f-name">
+        <label for="name">이름 <span class="req">*</span></label>
+        <input id="name" name="name" type="text" placeholder="예: 김위즈" maxlength="20" autocomplete="name" enterkeyhint="next" />
+        <div class="hint">🔒 공개 시 이름은 김** 형태로 가려져 표시됩니다.</div>
+      </div>
+
+      <div class="field" id="f-rating">
+        <label>만족도 <span class="req">*</span></label>
+        <div class="rating" id="ratingChips" role="group" aria-label="만족도 선택">
+          <button type="button" class="rate" data-val="최고예요"><span class="emo">⭐</span><span>최고예요</span></button>
+          <button type="button" class="rate" data-val="만족해요"><span class="emo">😊</span><span>만족해요</span></button>
+          <button type="button" class="rate" data-val="보통이에요"><span class="emo">🙂</span><span>보통이에요</span></button>
+        </div>
+      </div>
+
+      <div class="field" id="f-text">
+        <label for="text">후기 내용 <span class="req">*</span></label>
+        <textarea id="text" name="text" maxlength="1000" placeholder="청소 품질·친절도·시간 약속 등 솔직한 후기를 자유롭게 적어 주세요."></textarea>
+      </div>
+
+      <div class="note err" id="errNote" role="alert" hidden></div>
+
+      <button type="submit" class="submit" id="btnSubmit">후기 제출하기</button>
+      <p class="foot-note">제출하신 후기는 확인 후 <a href="reviews.html">⭐ 만족후기 페이지</a>에 게시됩니다.</p>
+    </form>
+  </main>
+
+  <main id="doneView" class="done-wrap" hidden>
+    <div class="done-hero">
+      <div class="check">✓</div>
+      <div class="title">✅ 소중한 후기가 접수되었습니다!</div>
+      <div class="desc">확인 후 ⭐ 만족후기 페이지에 올라갑니다.</div>
+    </div>
+    <div class="done-summary" id="doneSummary"></div>
+    <a class="cta" href="reviews.html">⭐ 만족후기 보러 가기</a>
+    <a class="cta-sec" href="./">견적 메인으로</a>
+    <div class="done-foot">
+      문의 <a href="tel:01058704861">010-5870-4861</a> · <a href="./">위즈영</a>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ── 접수 백엔드: 주인님 Google 계정의 Google Form "위즈영 고객 만족후기 접수" ── */
+const FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSffqo43aw1KiR0deuiI2qtcLap6DH4KZPoc8sX70nSZQqGQPg/formResponse";
+const ENTRY = {
+  region: "entry.1617618619",
+  building: "entry.440710614",
+  py: "entry.1704933139",
+  name: "entry.1725367698",
+  rating: "entry.2139118588",
+  text: "entry.477063591"
+};
+const BUILDINGS = ["아파트", "오피스텔", "빌라·다세대", "단독주택", "사무실", "상가"];
+const RATINGS = ["최고예요", "만족해요", "보통이에요"];
+
+const state = { building: "", rating: "" };
+const formView = document.getElementById("formView");
+const doneView = document.getElementById("doneView");
+const form = document.getElementById("reviewForm");
+const errNote = document.getElementById("errNote");
+const btnSubmit = document.getElementById("btnSubmit");
+let submitting = false;
+
+function maskName(v) {
+  const n = String(v || "").trim();
+  if (!n) return "고객님";
+  const first = n[0];
+  return first + "** 고객님";
+}
+
+function normalizePy(v) {
+  const s = String(v || "").trim();
+  if (/^\d+(\.\d+)?$/.test(s)) return s + "평";
+  return s;
+}
+
+function bindChoice(containerId, key, validValues) {
+  const box = document.getElementById(containerId);
+  box.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.getAttribute("data-val");
+      if (!validValues.includes(val)) return;
+      state[key] = val;
+      box.querySelectorAll("button").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("sel", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      clearInvalid(key);
+    });
+  });
+}
+
+function clearInvalid(key) {
+  if (key === "building") document.getElementById("f-building").classList.remove("invalid");
+  if (key === "rating") document.getElementById("f-rating").classList.remove("invalid");
+}
+
+function readForm() {
+  return {
+    region: document.getElementById("region").value.trim(),
+    building: state.building,
+    py: document.getElementById("py").value.trim(),
+    name: document.getElementById("name").value.trim(),
+    rating: state.rating,
+    text: document.getElementById("text").value.trim()
+  };
+}
+
+function validate(d) {
+  const missing = [];
+  if (!d.region) missing.push({ key: "region", label: "지역(시/구)" });
+  if (!d.building || !BUILDINGS.includes(d.building)) missing.push({ key: "building", label: "건물 유형" });
+  if (!d.py) missing.push({ key: "py", label: "평수" });
+  if (!d.name) missing.push({ key: "name", label: "이름" });
+  if (!d.rating || !RATINGS.includes(d.rating)) missing.push({ key: "rating", label: "만족도" });
+  if (!d.text) missing.push({ key: "text", label: "후기 내용" });
+  return missing;
+}
+
+function showError(msg) {
+  errNote.textContent = msg;
+  errNote.hidden = false;
+}
+
+function hideError() {
+  errNote.hidden = true;
+  errNote.textContent = "";
+}
+
+function buildBody(d) {
+  const p = new URLSearchParams();
+  p.append(ENTRY.region, d.region);
+  p.append(ENTRY.building, d.building);
+  p.append(ENTRY.py, normalizePy(d.py));
+  p.append(ENTRY.name, d.name);
+  p.append(ENTRY.rating, d.rating);
+  p.append(ENTRY.text, d.text);
+  return p.toString();
+}
+
+/* 조용히 Google Form으로 접수 (응답은 위즈영 Google 계정에 저장) */
+function submitReview(d) {
+  const body = buildBody(d);
+  const send = fetch(FORM_RESPONSE_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body,
+    keepalive: true
+  }).then(() => true).catch(() => false);
+  const wait = new Promise(res => setTimeout(res, 600));
+  return Promise.all([send, wait]).then(([ok]) => ok);
+}
+
+bindChoice("buildingChips", "building", BUILDINGS);
+bindChoice("ratingChips", "rating", RATINGS);
+
+["region", "py", "name", "text"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => {
+    document.getElementById("f-" + id).classList.remove("invalid");
+    hideError();
+  });
+});
+
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (submitting) return;
+
+  const d = readForm();
+  const missing = validate(d);
+
+  ["region", "building", "py", "name", "rating", "text"].forEach(k => {
+    const el = document.getElementById("f-" + k);
+    if (el) el.classList.remove("invalid");
+  });
+
+  if (missing.length) {
+    missing.forEach(m => document.getElementById("f-" + m.key).classList.add("invalid"));
+    showError("아래 항목을 확인해 주세요: " + missing.map(m => m.label).join(", "));
+    const first = document.getElementById("f-" + missing[0].key);
+    if (first && first.scrollIntoView) first.scrollIntoView({ behavior: "smooth", block: "center" });
+    const input = first && first.querySelector("input, textarea");
+    if (input) input.focus({ preventScroll: true });
+    return;
+  }
+
+  hideError();
+  submitting = true;
+  btnSubmit.disabled = true;
+  btnSubmit.textContent = "접수 중...";
+
+  submitReview(d).then((ok) => {
+    submitting = false;
+    btnSubmit.disabled = false;
+    btnSubmit.textContent = "후기 제출하기";
+    if (!ok) {
+      showError("접수 연결이 잠시 원활하지 않았어요. 잠시 후 다시 제출해 주시거나 010-5870-4861로 전화 주세요.");
+      errNote.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    document.getElementById("doneSummary").innerHTML =
+      `<b>${escHtml(maskName(d.name))}</b> · ${escHtml(d.region)} · ${escHtml(d.building)} · ${escHtml(normalizePy(d.py))} · ${escHtml(d.rating)}`;
+    formView.hidden = true;
+    doneView.hidden = false;
+    window.scrollTo(0, 0);
+  });
+});
+
+function escHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+</script>
+</body>
+</html>
