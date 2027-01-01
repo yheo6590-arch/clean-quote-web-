@@ -4,9 +4,26 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#6334e3" />
-<meta name="description" content="입주·이사청소 간편 견적 — 12단계로 1분 만에 예상 견적을 확인하고 바로 접수하세요." />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧹</text></svg>" />
-<title>입주·이사청소 간편 견적</title>
+<meta name="description" content="위즈영 입주·이사·원룸청소 간편 견적. 1분 선택으로 예상 견적 확인하고 조용히 상담받으세요. 광고·영업 전화 없음." />
+<title>위즈영 | 입주·이사청소 1분 간편 견적</title>
+<link rel="icon" type="image/png" href="favicon.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<!-- Open Graph / Twitter 카드 -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="위즈영" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="위즈영 | 입주·이사청소 1분 간편 견적" />
+<meta property="og:description" content="집 평수·조건만 고르면 예상 견적 바로 확인! 광고·영업 전화 없이 조용하게 접수됩니다." />
+<meta property="og:image" content="https://yheo6590-arch.github.io/clean-quote-web-/og-card.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="위즈영 — 입주·이사청소 1분 간편 견적" />
+<meta property="og:url" content="https://yheo6590-arch.github.io/clean-quote-web-/" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="위즈영 | 입주·이사청소 1분 간편 견적" />
+<meta name="twitter:description" content="집 평수·조건만 고르면 예상 견적 바로 확인! 광고·영업 전화 없이 조용하게 접수됩니다." />
+<meta name="twitter:image" content="https://yheo6590-arch.github.io/clean-quote-web-/og-card.jpg" />
 <style>
   :root {
     --bg: #ffffff;
@@ -39,7 +56,18 @@
     padding: 12px 16px 8px;
   }
   .nav-row {
-    display: flex; align-items: center; justify-content: space-between; min-height: 44px;
+    display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 8px;
+  }
+  .nav-left { display: flex; align-items: center; gap: 4px; min-width: 0; }
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 7px; display: block; flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(79,36,196,.28);
+  }
+  .brand-name {
+    font-size: 17px; font-weight: 800; letter-spacing: -0.03em; color: var(--text);
+    line-height: 1; white-space: nowrap;
   }
   .icon-btn {
     width: 44px; height: 44px; border: 0; background: transparent; color: var(--text);
@@ -167,6 +195,28 @@
 
   .checks { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 13px; color: #3a344c; }
 
+  .agree {
+    display: flex; align-items: flex-start; gap: 10px; margin: 2px 0 4px; padding: 13px 14px;
+    border: 1.5px solid var(--line); border-radius: 14px; background: #fff;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .agree input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .agree-box {
+    flex-shrink: 0; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px;
+    border: 2px solid #cdc7df; background: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background .15s, border-color .15s;
+  }
+  .agree-box::after {
+    content: "✓"; font-size: 13px; font-weight: 900; color: #fff; line-height: 1;
+    opacity: 0; transform: scale(.6); transition: opacity .12s, transform .12s;
+  }
+  .agree input:checked + .agree-box { background: var(--accent); border-color: var(--accent); }
+  .agree input:checked + .agree-box::after { opacity: 1; transform: scale(1); }
+  .agree input:focus-visible + .agree-box { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+  .agree-text { font-size: 13.5px; line-height: 1.45; color: var(--muted); font-weight: 600; }
+  .agree-text b { color: var(--accent); font-weight: 800; }
+
   .summary-card {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 16px; margin: 14px 0;
@@ -236,9 +286,17 @@
 <div class="shell">
   <div class="topbar">
     <div class="nav-row">
-      <button class="icon-btn" id="btnBack" aria-label="이전">‹</button>
-      <div class="step-label" id="stepLabel">1 / 12단계</div>
-      <span class="pill">간편 견적</span>
+      <div class="nav-left">
+        <button class="icon-btn" id="btnBack" aria-label="이전">‹</button>
+        <div class="brand">
+          <img class="brand-mark" src="logo-sm.png" alt="위즈영 로고" width="26" height="26" />
+          <span class="brand-name">위즈영</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <div class="step-label" id="stepLabel">1 / 12단계</div>
+        <span class="pill">간편 견적</span>
+      </div>
     </div>
     <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
   </div>
@@ -301,7 +359,8 @@ const DEFAULT_DATA = {
   timeSlot: "오전만 가능",
   name: "",
   phone: "",
-  verified: false
+  verified: false,
+  marketing: false
 };
 
 let step = 1;
@@ -373,7 +432,7 @@ function render() {
   if (step === 13) {
     label.textContent = "신청 완료";
     fill.style.width = "100%";
-    back.style.visibility = "hidden";
+    back.style.display = "none";
     bottom.style.display = "none";
     view.classList.add("done");
     renderDone(view);
@@ -382,7 +441,7 @@ function render() {
 
   view.classList.remove("done");
   bottom.style.display = "block";
-  back.style.visibility = step === 1 ? "hidden" : "visible";
+  back.style.display = step === 1 ? "none" : "inline-flex";
   label.textContent = `${step} / ${TOTAL}단계`;
   fill.style.width = `${Math.round((step / TOTAL) * 100)}%`;
 
@@ -604,10 +663,16 @@ function render() {
         <div class="amt">${won(lo)} ~ ${won(hi)}</div>
         <div class="sm">${data.service} · ${data.py}평 · ${data.sido} ${data.sigungu}</div>
       </div>
+      <label class="agree" for="inpMarketing">
+        <input type="checkbox" id="inpMarketing" ${data.marketing ? "checked" : ""} />
+        <span class="agree-box" aria-hidden="true"></span>
+        <span class="agree-text"><b>[선택]</b> 할인·청소 안내 문자 수신에 동의합니다</span>
+      </label>
     `;
     document.getElementById("inpName").oninput = (e) => { data.name = e.target.value; updateNextBtn(); };
     document.getElementById("inpPhone").oninput = (e) => { data.phone = e.target.value; updateNextBtn(); };
     document.getElementById("btnAuth").onclick = () => { data.verified = true; authSent = true; render(); };
+    document.getElementById("inpMarketing").onchange = (e) => { data.marketing = e.target.checked; };
   }
 
   view.querySelectorAll("[data-k]").forEach(el => {
@@ -658,7 +723,7 @@ function kstNow() {
 
 function buildQuoteText(lo, hi) {
   return [
-    "[청소 견적 문의]",
+    "[위즈영 청소 견적 문의]",
     `• 이름: ${data.name}`,
     `• 연락처: ${data.phone}`,
     `• 서비스: ${data.service}`,
@@ -669,7 +734,7 @@ function buildQuoteText(lo, hi) {
     `• 인테리어: ${data.interior}`,
     `• 당일 상황: ${data.condition.join(", ")}`,
     `• 희망 일정: ${data.date} (${data.timeSlot}) · ${data.dateFlex}`,
-    `• 참고 예상가: ${won(lo)} ~ ${won(hi)}`
+    `• 참고 예상가: ${won(lo)} ~ ${won(hi)}${data.marketing ? " · [마케팅동의]" : ""}`
   ].join("\n");
 }
 
@@ -687,7 +752,7 @@ function buildFormParams(lo, hi) {
   p.append(ENTRY.interior, data.interior);
   p.append(ENTRY.condition, data.condition.join(", "));
   p.append(ENTRY.date_time, `${data.date} (${data.timeSlot}) · ${data.dateFlex}`);
-  p.append(ENTRY.estimate, `${won(lo)} ~ ${won(hi)}`);
+  p.append(ENTRY.estimate, `${won(lo)} ~ ${won(hi)}${data.marketing ? " · [마케팅동의]" : ""}`);
   p.append(ENTRY.submitted_at, kstNow());
   return p;
 }
@@ -723,8 +788,8 @@ function renderDone(view) {
   view.innerHTML = `
     <div class="done-hero">
       <div class="check">✓</div>
-      <div class="title">✅ 견적 신청이 접수되었습니다!</div>
-      <div class="desc">빠른 시간 내로 연락드리겠습니다.</div>
+      <div class="title">✅ 위즈영 견적 신청이 접수되었습니다!</div>
+      <div class="desc">위즈영에서 확인 후 빠른 시간 내로 연락드리겠습니다.</div>
     </div>
     ${submitFailed ? `<div class="note warn">접수 연결이 잠시 원활하지 않았어요. 아래 <b>문자로 사진 추가 보내기</b> 또는 <b>전화 상담</b>을 이용해 주시면 바로 안내드리겠습니다.</div>` : ""}
     <h1>${esc(data.name)}님, 예상 견적 확인하세요</h1>
