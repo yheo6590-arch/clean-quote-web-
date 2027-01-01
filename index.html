@@ -388,6 +388,10 @@ function loadSavedList() {
 function estimatePrice() {
   if (data.service === "화장실청소") return [110000, 150000];
   if (data.service === "창문창틀청소") return [120000, 180000];
+  if (data.service === "특수청소") {
+    const base = Math.max(350000, (data.py || 20) * 20000);
+    return [base, base + 250000];
+  }
   if (data.service === "원룸이사청소") {
     const base = Math.max(150000, (data.py || 10) * 14000);
     const extra = data.veranda * 20000 + (data.interior !== "없음" ? 50000 : 0);
@@ -462,6 +466,10 @@ function render() {
       <div class="list">
         ${optCard("service","화장실청소","🛁","화장실청소","물때 · 곰팡이 집중 케어", true)}
         ${optCard("service","창문창틀청소","🪟","창문창틀청소","샷시 · 방충망 · 유리", true)}
+      </div>
+      <div class="group-title">특수청소</div>
+      <div class="list">
+        ${optCard("service","특수청소","🧤","특수청소 (고독사·쓰레기집 청소)","상담 문의 · 현장 확인 후 맞춤 견적 안내")}
       </div>
     `;
   } else if (step === 2) {
@@ -662,9 +670,9 @@ function render() {
         <div>✓ 입력하신 정보는 견적 안내에만 사용돼요</div>
       </div>
       <div class="price-box">
-        <div class="lbl">현재 조건 예상 견적 (참고가)</div>
-        <div class="amt">${won(lo)} ~ ${won(hi)}</div>
-        <div class="sm">${data.service} · ${data.py}평 · ${data.sido} ${data.sigungu}</div>
+        <div class="lbl">${data.service === "특수청소" ? "견적 안내 방식" : "현재 조건 예상 견적 (참고가)"}</div>
+        <div class="amt">${data.service === "특수청소" ? "상담 문의" : `${won(lo)} ~ ${won(hi)}`}</div>
+        <div class="sm">${data.service === "특수청소" ? "고독사·쓰레기집 청소 · 현장 확인 후 맞춤 안내" : `${data.service} · ${data.py}평 · ${data.sido} ${data.sigungu}`}</div>
       </div>
       <label class="agree" for="inpMarketing">
         <input type="checkbox" id="inpMarketing" ${data.marketing ? "checked" : ""} />
@@ -755,7 +763,8 @@ function buildFormParams(lo, hi) {
   p.append(ENTRY.interior, data.interior);
   p.append(ENTRY.condition, data.condition.join(", "));
   p.append(ENTRY.date_time, `${data.date} (${data.timeSlot}) · ${data.dateFlex}`);
-  p.append(ENTRY.estimate, `${won(lo)} ~ ${won(hi)}${data.marketing ? " · [마케팅동의]" : ""}`);
+  const estLabel = data.service === "특수청소" ? "상담 문의" : `${won(lo)} ~ ${won(hi)}`;
+  p.append(ENTRY.estimate, `${estLabel}${data.marketing ? " · [마케팅동의]" : ""}`);
   p.append(ENTRY.submitted_at, kstNow());
   return p;
 }
