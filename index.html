@@ -280,6 +280,25 @@
     border: 0; background: transparent; color: var(--muted);
     font-size: 13.5px; font-weight: 600; text-decoration: underline; cursor: pointer; font-family: inherit;
   }
+  .rev-box {
+    margin-top: 22px; padding: 16px; border-radius: var(--radius);
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .rev-box-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+  }
+  .rev-box-title { font-size: 15px; font-weight: 800; color: var(--text); }
+  .rev-box-link {
+    font-size: 12.5px; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap;
+  }
+  .rev-box-desc { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 12px; }
+  .rev-box-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rev-btn {
+    min-height: 44px; padding: 0 10px; border-radius: 12px; font-size: 13.5px; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+  }
+  .rev-btn.primary { background: var(--accent); color: #fff; }
+  .rev-btn.outline { background: #fff; color: var(--accent); border: 1.5px solid var(--accent); }
 </style>
 </head>
 <body>
@@ -471,6 +490,17 @@ function render() {
       <div class="list">
         ${optCard("service","특수청소","🧤","특수청소 (고독사·쓰레기집 청소)","상담 문의 · 현장 확인 후 맞춤 견적 안내")}
       </div>
+      <section class="rev-box" aria-label="고객 만족후기">
+        <div class="rev-box-head">
+          <div class="rev-box-title">⭐ 고객 만족후기</div>
+          <a class="rev-box-link" href="reviews.html">전체 보기 →</a>
+        </div>
+        <p class="rev-box-desc">위즈영을 실제 이용하신 고객님들의 솔직한 후기와 현장 경험을 한곳에 모아 두었어요.</p>
+        <div class="rev-box-actions">
+          <a class="rev-btn outline" href="write-review.html">✍️ 후기 남기기</a>
+          <a class="rev-btn primary" href="reviews.html">⭐ 만족후기 보기</a>
+        </div>
+      </section>
     `;
   } else if (step === 2) {
     ctaNote.textContent = "";
