@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#6334e3" />
+<meta name="description" content="입주·이사청소 간편 견적 — 12단계로 1분 만에 예상 견적을 확인하고 바로 접수하세요." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧹</text></svg>" />
+<title>입주·이사청소 간편 견적</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f6fb;
+    --card: #ffffff;
+    --line: #e6e3f0;
+    --text: #1b1826;
+    --muted: #6f6a80;
+    --accent: #6334e3;
+    --accent-soft: #f2edff;
+    --accent-dark: #4f24c4;
+    --warn-bg: #fff6e6;
+    --warn-text: #8c5a00;
+    --err-bg: #fff0f2;
+    --err-text: #b4233d;
+    --ok-bg: #eefbf3;
+    --ok-text: #157347;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: #f3f2f7; color: var(--text); font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  body { display: flex; justify-content: center; min-height: 100dvh; }
+  .shell {
+    width: 100%; max-width: 480px; min-height: 100dvh;
+    background: var(--bg); display: flex; flex-direction: column;
+    box-shadow: 0 0 0 1px rgba(27,24,38,.05);
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 10; background: var(--bg);
+    padding: 12px 16px 8px;
+  }
+  .nav-row {
+    display: flex; align-items: center; justify-content: space-between; min-height: 44px;
+  }
+  .icon-btn {
+    width: 44px; height: 44px; border: 0; background: transparent; color: var(--text);
+    font-size: 22px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .icon-btn:active { background: var(--surface); }
+  .step-label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .pill {
+    font-size: 11px; font-weight: 700; color: var(--accent); background: var(--accent-soft);
+    padding: 4px 9px; border-radius: 999px;
+  }
+  .progress-track {
+    height: 5px; background: #edeaf6; border-radius: 999px; overflow: hidden; margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%; background: var(--accent); border-radius: 999px; width: 8%;
+    transition: width .25s ease;
+  }
+  main {
+    flex: 1; padding: 18px 20px 140px;
+  }
+  main.done { padding-bottom: 40px; }
+  .kicker { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 6px; }
+  h1 { font-size: 24px; line-height: 1.32; letter-spacing: -0.02em; margin: 0 0 8px; font-weight: 800; }
+  .sub { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0 0 20px; }
+  .group-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 18px 0 8px; }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    width: 100%; min-height: 64px; padding: 14px 16px; border-radius: var(--radius);
+    border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    display: flex; align-items: center; gap: 12px; text-align: left; cursor: pointer;
+    transition: border-color .15s, background .15s, transform .08s;
+  }
+  .opt:active { transform: scale(.99); }
+  .opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-emoji { font-size: 22px; width: 32px; text-align: center; flex-shrink: 0; }
+  .opt-body { flex: 1; min-width: 0; }
+  .opt-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .opt-desc { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+  .tag-new {
+    font-size: 10px; font-weight: 800; color: #fff; background: #ff2e63;
+    padding: 2px 6px; border-radius: 999px;
+  }
+  .radio {
+    width: 22px; height: 22px; border-radius: 50%; border: 2px solid #cdc7df;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .opt.sel .radio { border-color: var(--accent); background: var(--accent); color: #fff; font-size: 13px; font-weight: 900; }
+  .opt.sel .radio::after { content: "✓"; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tile {
+    min-height: 108px; padding: 16px 12px; border-radius: var(--radius);
+    border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+  }
+  .tile.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+  .tile-emoji { font-size: 26px; }
+
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  select, input[type="text"], input[type="tel"], input[type="date"] {
+    width: 100%; min-height: 52px; padding: 0 14px; border-radius: 14px;
+    border: 1.5px solid var(--line); background: #fff; color: var(--text);
+    font-size: 16px; font-family: inherit; outline: none;
+  }
+  select:focus, input:focus { border-color: var(--accent); }
+
+  .stepper-box {
+    display: flex; align-items: center; justify-content: center; gap: 16px; margin: 16px 0 12px;
+  }
+  .step-btn {
+    width: 48px; height: 48px; border-radius: 50%; border: 0;
+    background: var(--accent); color: #fff; font-size: 24px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .step-btn:disabled { background: #e8e5f1; color: #aaa4bc; cursor: default; }
+  .py-display {
+    min-width: 146px; height: 56px; border: 1.5px solid var(--accent); border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    font-size: 22px; font-weight: 800; color: var(--text);
+  }
+  .py-display span { font-size: 15px; font-weight: 600; color: var(--muted); }
+
+  .counter-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 2px; border-bottom: 1px solid #f0edf6;
+  }
+  .counter-row strong { font-size: 16px; }
+  .counter-ctrl { display: flex; align-items: center; gap: 14px; }
+  .c-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 0;
+    background: var(--accent); color: #fff; font-size: 20px; font-weight: 700; cursor: pointer;
+  }
+  .c-btn:disabled { background: #eceaf3; color: #b2acc4; cursor: default; }
+  .c-val { min-width: 24px; text-align: center; font-size: 17px; font-weight: 800; }
+
+  .note {
+    padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.45; margin: 12px 0;
+  }
+  .note.info { background: var(--accent-soft); color: var(--accent-dark); }
+  .note.warn { background: var(--warn-bg); color: var(--warn-text); }
+  .note.err { background: var(--err-bg); color: var(--err-text); }
+  .note.ok { background: var(--ok-bg); color: var(--ok-text); }
+
+  .mini-btn {
+    margin-top: 8px; padding: 9px 14px; border-radius: 999px; border: 0;
+    background: var(--accent); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  details {
+    background: var(--surface); border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+  }
+  summary { font-size: 14px; font-weight: 700; color: var(--accent-dark); cursor: pointer; list-style: none; }
+  details p { margin: 8px 0 0; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  .phone-row { display: flex; gap: 8px; }
+  .phone-row input { flex: 1; min-width: 0; }
+  .auth-btn {
+    padding: 0 14px; min-height: 52px; border-radius: 14px; border: 0;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer;
+  }
+  .auth-btn:disabled { background: #cfc8e6; cursor: default; }
+
+  .checks { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; font-size: 13px; color: #3a344c; }
+
+  .summary-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px; margin: 14px 0;
+  }
+  .sum-row {
+    display: flex; justify-content: space-between; gap: 12px; padding: 7px 0;
+    border-bottom: 1px solid #ebe8f3; font-size: 14px;
+  }
+  .sum-row:last-child { border-bottom: 0; }
+  .sum-row span:first-child { color: var(--muted); flex-shrink: 0; }
+  .sum-row span:last-child { font-weight: 700; text-align: right; }
+  .price-box {
+    background: var(--accent-soft); border: 1.5px solid #d9ccff; border-radius: var(--radius);
+    padding: 16px; text-align: center; margin: 14px 0;
+  }
+  .price-box .lbl { font-size: 13px; color: var(--accent-dark); font-weight: 700; }
+  .price-box .amt { font-size: 26px; font-weight: 900; color: var(--accent); margin-top: 4px; }
+  .price-box .sm { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  .done-hero {
+    background: var(--ok-bg); border: 1.5px solid #bfe8d1; border-radius: var(--radius);
+    padding: 20px 16px; text-align: center; margin: 4px 0 16px;
+  }
+  .done-hero .check {
+    width: 54px; height: 54px; border-radius: 50%; background: #1faf63; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .done-hero .title { font-size: 19px; font-weight: 800; color: var(--ok-text); line-height: 1.35; }
+  .done-hero .desc { font-size: 14px; color: #2c6b4b; margin-top: 6px; line-height: 1.45; }
+
+  .hist-item {
+    border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-top: 10px; background: #fff;
+  }
+  .hist-top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 800; }
+  .hist-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+  .bottom {
+    position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: 100%; max-width: 480px; background: rgba(255,255,255,.96);
+    border-top: 1px solid #f0edf6;
+    padding: 10px 20px calc(14px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+  .cta-note { text-align: center; font-size: 12.5px; color: var(--accent-dark); font-weight: 700; margin-bottom: 8px; }
+  .cta {
+    width: 100%; min-height: 54px; border: 0; border-radius: 999px;
+    background: var(--accent); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer;
+  }
+  .cta:active { background: var(--accent-dark); }
+  .cta:disabled { background: #dcd8e8; color: #ffffff; cursor: default; }
+  .cta-sec {
+    width: 100%; min-height: 48px; border: 1.5px solid var(--line); border-radius: 999px;
+    background: #fff; color: var(--text); font-size: 15px; font-weight: 700; cursor: pointer;
+    margin-top: 8px; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-family: inherit;
+  }
+  .cta-sec:active { background: var(--surface); }
+  .quiet-link {
+    display: block; width: 100%; margin-top: 14px; padding: 10px;
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 13.5px; font-weight: 600; text-decoration: underline; cursor: pointer; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="nav-row">
+      <button class="icon-btn" id="btnBack" aria-label="이전">‹</button>
+      <div class="step-label" id="stepLabel">1 / 12단계</div>
+      <span class="pill">간편 견적</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+  </div>
+
+  <main id="view"></main>
+
+  <div class="bottom" id="bottomBar">
+    <div class="cta-note" id="ctaNote"></div>
+    <button class="cta" id="btnNext">다음</button>
+  </div>
+</div>
+
+<script>
+/* ── 접수 백엔드: 주인님 Google 계정의 Google Form (응답은 Forms에 저장됩니다) ── */
+const FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSek6Axxy0DzoIgl4aiqec0KMQHiU7DffbCl2F0FPEDR_gJgqQ/formResponse";
+const ENTRY = {
+  name: "entry.183588167",
+  phone: "entry.186399845",
+  service: "entry.1213962903",
+  region: "entry.2019691068",
+  building: "entry.1279115697",
+  age: "entry.1310966540",
+  py: "entry.373223362",
+  layout: "entry.1949837054",
+  rooms_baths_veranda: "entry.1380869148",
+  interior: "entry.552789471",
+  condition: "entry.1367691346",
+  date_time: "entry.1542051387",
+  estimate: "entry.2105246317",
+  submitted_at: "entry.267991820"
+};
+const OWNER_PHONE = "01058704861";
+const OWNER_PHONE_PRETTY = "010-5870-4861";
+
+const REGIONS = {
+  "서울특별시": ["강동구","송파구","강남구","서초구","마포구","용산구","성동구","종로구","영등포구","강서구"],
+  "경기도": ["동두천시","의정부시","양주시","남양주시","고양시","성남시","용인시","수원시","부천시","화성시"],
+  "인천광역시": ["연수구","남동구","부평구","서구","미추홀구","중구"],
+  "부산광역시": ["해운대구","수영구","부산진구","남구","동래구"],
+  "대구광역시": ["수성구","중구","달서구","동구"],
+  "강원특별자치도": ["춘천시","원주시","강릉시","속초시"]
+};
+
+const TOTAL = 12;
+const DEFAULT_DATA = {
+  service: "입주이사청소",
+  sido: "",
+  sigungu: "",
+  building: "",
+  age: "신축건물",
+  py: 0,
+  layout: "일반형",
+  rooms: 2,
+  baths: 1,
+  veranda: 1,
+  interior: "없음",
+  condition: ["공실입니다"],
+  date: "",
+  dateFlex: "",
+  timeSlot: "오전만 가능",
+  name: "",
+  phone: "",
+  verified: false
+};
+
+let step = 1;
+let data = { ...DEFAULT_DATA };
+let authSent = false;
+let submitting = false;
+let submitFailed = false;
+
+function loadSavedList() {
+  try {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("clean_req_")) {
+        out.push(JSON.parse(localStorage.getItem(k)));
+      }
+    }
+    return out.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  } catch (e) { return []; }
+}
+
+function estimatePrice() {
+  if (data.service === "화장실청소") return [110000, 150000];
+  if (data.service === "창문창틀청소") return [120000, 180000];
+  if (data.service === "원룸이사청소") {
+    const base = Math.max(150000, (data.py || 10) * 14000);
+    const extra = data.veranda * 20000 + (data.interior !== "없음" ? 50000 : 0);
+    return [base + extra, base + extra + 40000];
+  }
+  const py = Math.max(15, data.py || 25);
+  let low = py * 12000;
+  if (data.age === "구축건물") low += 30000;
+  if (data.interior === "전체 인테리어") low += 70000;
+  if (data.interior === "일부 공간만 시공") low += 30000;
+  if (data.condition.includes("모든 짐이 있는 상태에서 청소해야 해요")) low += 80000;
+  if (data.condition.includes("약간의 짐이 있습니다")) low += 30000;
+  low += Math.max(0, data.baths - 1) * 25000;
+  low += Math.max(0, data.veranda - 1) * 20000;
+  return [low, low + 60000];
+}
+
+function won(n) { return Math.round(n / 10000) + "만원"; }
+
+function canProceed() {
+  if (step === 1) return !!data.service;
+  if (step === 2) return !!(data.sido && data.sigungu);
+  if (step === 3) return !!data.building;
+  if (step === 4) return !!data.age;
+  if (step === 5) return data.py > 0;
+  if (step === 6) return !!data.layout;
+  if (step === 7) return true;
+  if (step === 8) return !!data.interior;
+  if (step === 9) return data.condition.length > 0;
+  if (step === 10) return !!data.date && !!data.dateFlex;
+  if (step === 11) return !!data.timeSlot;
+  if (step === 12) return data.name.trim().length >= 1 && data.phone.replace(/\D/g,"").length >= 10;
+  return true;
+}
+
+function render() {
+  const view = document.getElementById("view");
+  const label = document.getElementById("stepLabel");
+  const fill = document.getElementById("progFill");
+  const back = document.getElementById("btnBack");
+  const bottom = document.getElementById("bottomBar");
+  const btnNext = document.getElementById("btnNext");
+  const ctaNote = document.getElementById("ctaNote");
+
+  if (step === 13) {
+    label.textContent = "신청 완료";
+    fill.style.width = "100%";
+    back.style.visibility = "hidden";
+    bottom.style.display = "none";
+    view.classList.add("done");
+    renderDone(view);
+    return;
+  }
+
+  view.classList.remove("done");
+  bottom.style.display = "block";
+  back.style.visibility = step === 1 ? "hidden" : "visible";
+  label.textContent = `${step} / ${TOTAL}단계`;
+  fill.style.width = `${Math.round((step / TOTAL) * 100)}%`;
+
+  if (step === 1) {
+    ctaNote.textContent = "입력하신 조건으로 예상 견적을 바로 안내해 드려요";
+    view.innerHTML = `
+      <h1>어떤 청소가 필요하세요?</h1>
+      <p class="sub">해당하는 서비스를 골라주세요.</p>
+      <div class="group-title">입주·이사청소</div>
+      <div class="list">
+        ${optCard("service","입주이사청소","🏠","입주이사청소","방 2개 이상 · 아파트/빌라 등")}
+        ${optCard("service","원룸이사청소","🧹","원룸이사청소","방 1개 · 오피스텔/원룸형")}
+      </div>
+      <div class="group-title">부분청소</div>
+      <div class="list">
+        ${optCard("service","화장실청소","🛁","화장실청소","물때 · 곰팡이 집중 케어", true)}
+        ${optCard("service","창문창틀청소","🪟","창문창틀청소","샷시 · 방충망 · 유리", true)}
+      </div>
+    `;
+  } else if (step === 2) {
+    ctaNote.textContent = "";
+    const sigus = data.sido ? REGIONS[data.sido] : [];
+    view.innerHTML = `
+      <h1>청소할 곳이 어디예요?</h1>
+      <p class="sub">지역을 입력하면 그 동네에 방문이 가능한 업체가 연결돼요.</p>
+      <div class="field">
+        <label>도/광역시</label>
+        <select id="selSido">
+          <option value="">선택해주세요</option>
+          ${Object.keys(REGIONS).map(s => `<option value="${s}" ${data.sido===s?"selected":""}>${s}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field">
+        <label>시/군/구</label>
+        <select id="selSigu" ${data.sido?"":"disabled"}>
+          <option value="">${data.sido?"선택해주세요":"도/광역시를 먼저 선택해주세요"}</option>
+          ${sigus.map(g => `<option value="${g}" ${data.sigungu===g?"selected":""}>${g}</option>`).join("")}
+        </select>
+      </div>
+    `;
+    document.getElementById("selSido").onchange = (e) => { data.sido = e.target.value; data.sigungu = ""; render(); };
+    document.getElementById("selSigu").onchange = (e) => { data.sigungu = e.target.value; updateNextBtn(); };
+  } else if (step === 3) {
+    ctaNote.textContent = "";
+    const items = [["아파트","🏢"],["단독주택","🏠"],["빌라·다세대","🏘️"],["오피스텔","🏬"],["사무실","💼"],["상가","🏪"]];
+    view.innerHTML = `
+      <h1>어떤 건물이에요?</h1>
+      <p class="sub">건물 형태에 맞춰 작업 인원과 시간이 달라져요.</p>
+      <div class="grid2">
+        ${items.map(([k,em]) => `<button type="button" class="tile ${data.building===k?"sel":""}" data-k="building" data-v="${k}"><span class="tile-emoji">${em}</span>${k}</button>`).join("")}
+      </div>
+    `;
+  } else if (step === 4) {
+    ctaNote.textContent = "";
+    view.innerHTML = `
+      <h1>신축이에요, 구축이에요?</h1>
+      <p class="sub">건물 연식에 따라 공사 분진·생활 때 제거 방식이 달라져요.</p>
+      <div class="list">
+        ${optCard("age","신축건물","✨","신축건물","아무도 산 적 없는 첫 입주")}
+        ${optCard("age","구축건물","🕰️","구축건물","이전 거주자가 있었어요")}
+      </div>
+      <div class="note warn">⚠️ 올인테리어를 했어도 구축이에요.</div>
+    `;
+  } else if (step === 5) {
+    ctaNote.textContent = "";
+    view.innerHTML = `
+      <h1>몇 평인가요?</h1>
+      <p class="sub"><b style="color:var(--accent)">분양평수(공급면적)</b> 기준으로 입력해주세요.</p>
+      <div class="stepper-box">
+        <button type="button" class="step-btn" id="pyMinus" ${data.py<=0?"disabled":""}>−</button>
+        <div class="py-display">${data.py}<span>평</span></div>
+        <button type="button" class="step-btn" id="pyPlus">+</button>
+      </div>
+      <div class="note err">✕ 전용면적·실평수는 입력하면 안 돼요.</div>
+      <details><summary>아파트 타입에 따른 평수는?</summary><p>59㎡ = 약 24평형, 84㎡ = 약 32~34평형, 114㎡ = 약 42평형으로 입력하시면 됩니다.</p></details>
+      <details><summary>공급면적은 어떻게 확인할까?</summary><p>네이버 부동산·계약서·관리비 고지서의 공급면적(㎡)을 보시면 됩니다.</p></details>
+      <details><summary>분양평수 계산하는 법은?</summary><p>공급면적(㎡) × 0.3025 = 분양평수입니다.</p></details>
+    `;
+    document.getElementById("pyMinus").onclick = () => { data.py = Math.max(0, data.py - (data.py > 10 ? 5 : 1)); render(); };
+    document.getElementById("pyPlus").onclick = () => { data.py = Math.min(99, data.py === 0 ? 10 : data.py + (data.py >= 10 ? 2 : 1)); render(); };
+  } else if (step === 6) {
+    ctaNote.textContent = "";
+    view.innerHTML = `
+      <h1>공간 형태가 어떻게 되세요?</h1>
+      <p class="sub">구조에 맞는 장비를 미리 챙겨 갑니다.</p>
+      <div class="list">
+        ${optCard("layout","일반형","▪","일반형","일반적인 구조")}
+        ${optCard("layout","분리형","▣","분리형","방과 주방이 분리되어 있는 구조")}
+      </div>
+      <div class="group-title">추가 선택사항</div>
+      <div class="list">
+        ${optCard("layout","발코니형","◫","발코니형","발코니가 있는 구조")}
+        ${optCard("layout","복층형","◰","복층형","내부에 계단이 있는 복층 구조")}
+      </div>
+    `;
+  } else if (step === 7) {
+    const isOne = data.service === "원룸이사청소";
+    if (isOne) data.rooms = 1;
+    ctaNote.textContent = "";
+    view.innerHTML = `
+      <h1>공간 개수를 알려주세요</h1>
+      <p class="sub">정확한 개수일수록 추가금 없는 견적이 나와요.</p>
+      <div class="counter-row">
+        <strong style="color:${isOne?"#9e98ae":"inherit"}">방 개수 ${isOne?"🔒":""}</strong>
+        <div class="counter-ctrl">
+          <button type="button" class="c-btn" id="rM" ${(isOne || data.rooms<=1)?"disabled":""}>−</button>
+          <span class="c-val">${data.rooms}</span>
+          <button type="button" class="c-btn" id="rP" ${isOne?"disabled":""}>+</button>
+        </div>
+      </div>
+      ${isOne ? `<div class="note info">원룸은 방 1개로 고정이에요.<br><b>방 2개 이상</b>이면 입주이사청소로 바꿔보세요.<br><button type="button" class="mini-btn" id="switchMove">변경하기 →</button></div>` : ""}
+      <div class="counter-row">
+        <strong>화장실</strong>
+        <div class="counter-ctrl">
+          <button type="button" class="c-btn" id="bM" ${data.baths<=1?"disabled":""}>−</button>
+          <span class="c-val">${data.baths}</span>
+          <button type="button" class="c-btn" id="bP">+</button>
+        </div>
+      </div>
+      <div class="counter-row">
+        <strong>베란다</strong>
+        <div class="counter-ctrl">
+          <button type="button" class="c-btn" id="vM" ${data.veranda<=0?"disabled":""}>−</button>
+          <span class="c-val">${data.veranda}</span>
+          <button type="button" class="c-btn" id="vP">+</button>
+        </div>
+      </div>
+    `;
+    const sw = document.getElementById("switchMove");
+    if (sw) sw.onclick = () => { data.service = "입주이사청소"; data.rooms = 2; render(); };
+    document.getElementById("rM").onclick = () => { data.rooms = Math.max(1, data.rooms - 1); render(); };
+    document.getElementById("rP").onclick = () => { data.rooms = Math.min(8, data.rooms + 1); render(); };
+    document.getElementById("bM").onclick = () => { data.baths = Math.max(1, data.baths - 1); render(); };
+    document.getElementById("bP").onclick = () => { data.baths = Math.min(5, data.baths + 1); render(); };
+    document.getElementById("vM").onclick = () => { data.veranda = Math.max(0, data.veranda - 1); render(); };
+    document.getElementById("vP").onclick = () => { data.veranda = Math.min(5, data.veranda + 1); render(); };
+  } else if (step === 8) {
+    ctaNote.textContent = "";
+    view.innerHTML = `
+      <h1>인테리어를 새로 하셨나요?</h1>
+      <p class="sub">인테리어 후엔 미세먼지·자재 부스러기가 많아 추가 작업이 필요해요.</p>
+      <div class="list">
+        ${optCard("interior","없음","⊘","없음","별도 시공 없음")}
+        ${optCard("interior","전체 인테리어","🖌️","전체 인테리어","집 전체 리모델링")}
+        ${optCard("interior","일부 공간만 시공","▦","일부 공간만 시공","도배·장판·주방 등 일부")}
+      </div>
+    `;
+  } else if (step === 9) {
+    ctaNote.textContent = "";
+    const list = [
+      ["공실입니다","🚪"],
+      ["약간의 짐이 있습니다","📦"],
+      ["모든 짐이 있는 상태에서 청소해야 해요","🛋️"],
+      ["오전에 짐 빠지고 오후에 이삿짐이 들어와요","🚚"]
+    ];
+    view.innerHTML = `
+      <h1>청소당일 상황을 알려주세요</h1>
+      <p class="sub"><span class="pill">중복선택 가능</span></p>
+      <div class="note err">ⓘ 공실 제외, 상황에 따라 추가요금이 발생될 수 있는 항목이에요.</div>
+      <div class="list">
+        ${list.map(([k,em]) => {
+          const sel = data.condition.includes(k);
+          return `<button type="button" class="opt ${sel?"sel":""}" data-multi="${k}"><span class="opt-emoji">${em}</span><div class="opt-body"><div class="opt-title">${k}</div></div><span class="radio"></span></button>`;
+        }).join("")}
+      </div>
+    `;
+  } else if (step === 10) {
+    ctaNote.textContent = "";
+    const today = new Date().toISOString().slice(0,10);
+    view.innerHTML = `
+      <h1>언제 청소받고 싶으세요?</h1>
+      <div class="field">
+        <label>희망일</label>
+        <input type="date" id="inpDate" min="${today}" value="${data.date}" />
+      </div>
+      <div class="group-title">날짜를 어떻게 정하고 싶으세요?</div>
+      <div class="list">
+        ${optCard("dateFlex","이 날짜만 가능해요","📌","이 날짜만 가능해요","다른 날짜는 안 돼요")}
+        ${optCard("dateFlex","조율 가능해요","🗓️","이 날짜가 편하지만, 안되면 조율할게요","며칠 정도 앞뒤로 조정 가능해요")}
+        ${optCard("dateFlex","날짜 상관없어요","✨","날짜 상관없이 아무 때나 좋아요","공실이라 정말 아무 날이나 괜찮아요")}
+      </div>
+    `;
+    document.getElementById("inpDate").onchange = (e) => { data.date = e.target.value; updateNextBtn(); };
+  } else if (step === 11) {
+    ctaNote.textContent = "";
+    view.innerHTML = `
+      <h1>희망하는 시간대가 있으세요?</h1>
+      <p class="sub">보통 한 집당 4~6시간 정도 소요됩니다.</p>
+      <div class="list">
+        ${optCard("timeSlot","오전만 가능","🌅","오전만 가능","7시~12시")}
+        ${optCard("timeSlot","오후만 가능","🌇","오후만 가능","13시~16시")}
+        ${optCard("timeSlot","언제든 가능","🕐","언제든 가능","7시~16시")}
+      </div>
+    `;
+  } else if (step === 12) {
+    const [lo, hi] = estimatePrice();
+    ctaNote.textContent = "아래 버튼을 누르면 견적 신청이 바로 접수돼요";
+    view.innerHTML = `
+      <div class="note info"><b>🛡️ 안심하세요! 연락처는 견적 받는 용도로만 쓰여요</b><br>견적 안내와 진행 알림에만 사용돼요.</div>
+      <div class="field">
+        <label>이름</label>
+        <input type="text" id="inpName" placeholder="예: 홍길동" value="${esc(data.name)}" />
+      </div>
+      <div class="field">
+        <label>휴대폰 번호</label>
+        <div class="phone-row">
+          <input type="tel" id="inpPhone" inputmode="tel" placeholder="010-0000-0000" value="${esc(data.phone)}" />
+          <button type="button" class="auth-btn" id="btnAuth" ${data.verified?'style="background:#157347"':""}>${data.verified ? "✓ 확인됨" : "인증 확인"}</button>
+        </div>
+      </div>
+      ${data.verified ? `<div class="note ok">✓ 연락처 확인 완료 — 아래 <b>견적 신청 완료</b> 버튼을 눌러주세요.</div>` : ""}
+      <div class="checks">
+        <div>✓ 광고 전화는 하지 않아요</div>
+        <div>✓ 업체에서 영업 전화도 오지 않아요</div>
+        <div>✓ 입력하신 정보는 견적 안내에만 사용돼요</div>
+      </div>
+      <div class="price-box">
+        <div class="lbl">현재 조건 예상 견적 (참고가)</div>
+        <div class="amt">${won(lo)} ~ ${won(hi)}</div>
+        <div class="sm">${data.service} · ${data.py}평 · ${data.sido} ${data.sigungu}</div>
+      </div>
+    `;
+    document.getElementById("inpName").oninput = (e) => { data.name = e.target.value; updateNextBtn(); };
+    document.getElementById("inpPhone").oninput = (e) => { data.phone = e.target.value; updateNextBtn(); };
+    document.getElementById("btnAuth").onclick = () => { data.verified = true; authSent = true; render(); };
+  }
+
+  view.querySelectorAll("[data-k]").forEach(el => {
+    el.onclick = () => { data[el.dataset.k] = el.dataset.v; render(); };
+  });
+  view.querySelectorAll("[data-multi]").forEach(el => {
+    el.onclick = () => {
+      const v = el.dataset.multi;
+      if (v === "공실입니다") {
+        data.condition = ["공실입니다"];
+      } else {
+        data.condition = data.condition.filter(x => x !== "공실입니다");
+        if (data.condition.includes(v)) data.condition = data.condition.filter(x => x !== v);
+        else data.condition.push(v);
+      }
+      render();
+    };
+  });
+
+  btnNext.textContent = step === 12 ? (submitting ? "접수 중..." : "견적 신청 완료") : "다음";
+  updateNextBtn();
+}
+
+function updateNextBtn() {
+  const btn = document.getElementById("btnNext");
+  if (btn) btn.disabled = submitting || !canProceed();
+}
+
+function optCard(key, val, emoji, title, desc, isNew) {
+  const sel = data[key] === val;
+  return `<button type="button" class="opt ${sel?"sel":""}" data-k="${key}" data-v="${val}">
+    <span class="opt-emoji">${emoji}</span>
+    <div class="opt-body">
+      <div class="opt-title">${title} ${isNew?'<span class="tag-new">NEW</span>':""}</div>
+      ${desc?`<div class="opt-desc">${desc}</div>`:""}
+    </div>
+    <span class="radio"></span>
+  </button>`;
+}
+
+function esc(s) { return String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function kstNow() {
+  const d = new Date(Date.now() + 9 * 3600 * 1000);
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} KST`;
+}
+
+function buildQuoteText(lo, hi) {
+  return [
+    "[청소 견적 문의]",
+    `• 이름: ${data.name}`,
+    `• 연락처: ${data.phone}`,
+    `• 서비스: ${data.service}`,
+    `• 지역: ${data.sido} ${data.sigungu}`,
+    `• 건물/연식: ${data.building} · ${data.age}`,
+    `• 평수/구조: ${data.py}평 · ${data.layout}`,
+    `• 방/화장실/베란다: ${data.rooms}/${data.baths}/${data.veranda}`,
+    `• 인테리어: ${data.interior}`,
+    `• 당일 상황: ${data.condition.join(", ")}`,
+    `• 희망 일정: ${data.date} (${data.timeSlot}) · ${data.dateFlex}`,
+    `• 참고 예상가: ${won(lo)} ~ ${won(hi)}`
+  ].join("\n");
+}
+
+function buildFormParams(lo, hi) {
+  const p = new URLSearchParams();
+  p.append(ENTRY.name, data.name.trim());
+  p.append(ENTRY.phone, data.phone.trim());
+  p.append(ENTRY.service, data.service);
+  p.append(ENTRY.region, `${data.sido} ${data.sigungu}`.trim());
+  p.append(ENTRY.building, data.building);
+  p.append(ENTRY.age, data.age);
+  p.append(ENTRY.py, `${data.py}평`);
+  p.append(ENTRY.layout, data.layout);
+  p.append(ENTRY.rooms_baths_veranda, `${data.rooms}/${data.baths}/${data.veranda}`);
+  p.append(ENTRY.interior, data.interior);
+  p.append(ENTRY.condition, data.condition.join(", "));
+  p.append(ENTRY.date_time, `${data.date} (${data.timeSlot}) · ${data.dateFlex}`);
+  p.append(ENTRY.estimate, `${won(lo)} ~ ${won(hi)}`);
+  p.append(ENTRY.submitted_at, kstNow());
+  return p;
+}
+
+/* 조용히 Google Form으로 접수 (응답은 주인님 Google 계정에 저장) */
+function submitQuote(lo, hi) {
+  const body = buildFormParams(lo, hi).toString();
+  const started = Date.now();
+  const send = fetch(FORM_RESPONSE_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+    body,
+    keepalive: true
+  }).then(() => true).catch(() => false);
+  const wait = new Promise(res => setTimeout(res, 600));
+  return Promise.all([send, wait]).then(([ok]) => ok);
+}
+
+function smsHref(qText) {
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const body = encodeURIComponent(qText);
+  return isIOS
+    ? `sms:${OWNER_PHONE}&body=${body}`
+    : `sms:${OWNER_PHONE}?body=${body}`;
+}
+
+function renderDone(view) {
+  const [lo, hi] = estimatePrice();
+  const saved = loadSavedList();
+  const qText = buildQuoteText(lo, hi);
+  const sms = smsHref("사진 추가로 보내드립니다.\n" + qText);
+  view.innerHTML = `
+    <div class="done-hero">
+      <div class="check">✓</div>
+      <div class="title">✅ 견적 신청이 접수되었습니다!</div>
+      <div class="desc">빠른 시간 내로 연락드리겠습니다.</div>
+    </div>
+    ${submitFailed ? `<div class="note warn">접수 연결이 잠시 원활하지 않았어요. 아래 <b>문자로 사진 추가 보내기</b> 또는 <b>전화 상담</b>을 이용해 주시면 바로 안내드리겠습니다.</div>` : ""}
+    <h1>${esc(data.name)}님, 예상 견적 확인하세요</h1>
+    <div class="price-box">
+      <div class="lbl">예상 견적 범위</div>
+      <div class="amt">${won(lo)} ~ ${won(hi)}</div>
+      <div class="sm">실제 금액은 사진·현장 확인 후 확정됩니다</div>
+    </div>
+    <div class="summary-card">
+      <div class="sum-row"><span>서비스</span><span>${esc(data.service)}</span></div>
+      <div class="sum-row"><span>지역</span><span>${esc(data.sido)} ${esc(data.sigungu)}</span></div>
+      <div class="sum-row"><span>건물 · 연식</span><span>${esc(data.building)} · ${esc(data.age)}</span></div>
+      <div class="sum-row"><span>평수 · 구조</span><span>${data.py}평 · ${esc(data.layout)}</span></div>
+      <div class="sum-row"><span>방/화장실/베란다</span><span>${data.rooms} / ${data.baths} / ${data.veranda}</span></div>
+      <div class="sum-row"><span>인테리어</span><span>${esc(data.interior)}</span></div>
+      <div class="sum-row"><span>당일 상황</span><span>${esc(data.condition.join(", "))}</span></div>
+      <div class="sum-row"><span>희망 일정</span><span>${esc(data.date)} · ${esc(data.timeSlot)}</span></div>
+      <div class="sum-row"><span>연락처</span><span>${esc(data.phone)}</span></div>
+    </div>
+    <a class="cta-sec" href="tel:${OWNER_PHONE}">📞 바로 전화 상담 (${OWNER_PHONE_PRETTY})</a>
+    <a class="cta-sec" href="${sms}">📩 문자로 사진 추가 보내기</a>
+    <button type="button" class="quiet-link" id="btnRestart">새 견적으로 다시 작성하기</button>
+    ${saved.length ? `<div class="group-title" style="margin-top:18px;">최근 견적 내역 (이 기기에 저장)</div>
+    ${saved.slice(0,5).map(r => `
+      <div class="hist-item">
+        <div class="hist-top"><span>${esc(r.name)} · ${esc(r.service)}</span><span style="color:var(--accent)">${won(r.lo)}~${won(r.hi)}</span></div>
+        <div class="hist-sub">${esc(r.sido)} ${esc(r.sigungu)} · ${r.py}평 · ${esc(r.date)} (${esc(r.timeSlot)})</div>
+      </div>
+    `).join("")}` : ""}
+  `;
+  document.getElementById("btnRestart").onclick = () => {
+    data = { ...DEFAULT_DATA }; authSent = false; submitFailed = false; submitting = false; step = 1; render(); window.scrollTo(0,0);
+  };
+}
+
+document.getElementById("btnBack").onclick = () => {
+  if (step > 1 && !submitting) { step--; render(); window.scrollTo(0,0); }
+};
+document.getElementById("btnNext").onclick = () => {
+  if (!canProceed() || submitting) return;
+  if (step === 12) {
+    submitting = true;
+    submitFailed = false;
+    const btn = document.getElementById("btnNext");
+    btn.disabled = true;
+    btn.textContent = "접수 중...";
+    const [lo, hi] = estimatePrice();
+    submitQuote(lo, hi).then((ok) => {
+      submitting = false;
+      submitFailed = !ok;
+      const id = "clean_req_" + Date.now();
+      try {
+        localStorage.setItem(id, JSON.stringify({ ...data, lo, hi, ts: Date.now() }));
+      } catch (e) {}
+      step = 13;
+      render();
+      window.scrollTo(0,0);
+    });
+    return;
+  }
+  step++;
+  render();
+  window.scrollTo(0,0);
+};
+
+render();
+</script>
+</body>
+</html>
