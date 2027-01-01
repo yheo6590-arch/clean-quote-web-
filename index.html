@@ -306,6 +306,9 @@
   <div class="bottom" id="bottomBar">
     <div class="cta-note" id="ctaNote"></div>
     <button class="cta" id="btnNext">다음</button>
+    <div style="text-align:center;margin-top:8px;font-size:12px;color:#6f6a80;">
+      <strong style="color:#1b1826;">위즈영</strong> · 문의 <a href="tel:01058704861" style="color:#6334e3;font-weight:700;text-decoration:none;">010-5870-4861</a>
+    </div>
   </div>
 </div>
 
@@ -640,7 +643,7 @@ function render() {
     const [lo, hi] = estimatePrice();
     ctaNote.textContent = "아래 버튼을 누르면 견적 신청이 바로 접수돼요";
     view.innerHTML = `
-      <div class="note info"><b>🛡️ 안심하세요! 연락처는 견적 받는 용도로만 쓰여요</b><br>견적 안내와 진행 알림에만 사용돼요.</div>
+      <div class="note info"><b>🛡️ 위즈영 공식 간편 견적 · 연락처는 견적 받는 용도로만 쓰여요</b><br>견적 안내와 진행 알림에만 사용되며, 궁금한 점은 <a href="tel:01058704861" style="color:var(--accent-dark);font-weight:800;">010-5870-4861</a>로 편하게 문의하세요.</div>
       <div class="field">
         <label>이름</label>
         <input type="text" id="inpName" placeholder="예: 홍길동" value="${esc(data.name)}" />
