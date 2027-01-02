@@ -211,6 +211,56 @@
   .solo-sub { margin-top: 7px; font-size: 13px; font-weight: 500; color: #554D66; line-height: 1.5; letter-spacing: -.015em; }
   .solo-sub b { color: var(--purple); font-weight: 800; }
 
+  /* 어필 배너 (전화 응대 부담 0) */
+  .appeal {
+    position: relative; overflow: hidden;
+    border-radius: 20px; padding: 15px 16px 16px; color: #fff;
+    background:
+      radial-gradient(190px 130px at 100% 0%, rgba(232,197,102,.30), rgba(232,197,102,0) 70%),
+      linear-gradient(135deg, #4A1D96 0%, #35126F 100%);
+    box-shadow: 0 10px 24px rgba(74,29,150,.22);
+  }
+  .appeal::before {
+    content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2.5px;
+    background: linear-gradient(90deg, rgba(197,155,39,0), #E2BC55 30%, #E2BC55 70%, rgba(197,155,39,0));
+  }
+  .appeal-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border-radius: 999px;
+    background: linear-gradient(180deg, #EDCB6C 0%, #C59B27 100%); color: #2A1B04;
+    font-size: 12.5px; font-weight: 900; letter-spacing: -.02em; line-height: 1.25;
+    box-shadow: 0 4px 10px rgba(197,155,39,.30);
+  }
+  .appeal-title { margin-top: 8px; font-size: 16px; font-weight: 900; letter-spacing: -.03em; line-height: 1.5; color: #fff; word-break: keep-all; }
+
+  /* 🎁 입점 사장님 특별 혜택 (본점 물량 우선 배정) */
+  .perk {
+    position: relative; overflow: hidden;
+    border-radius: 22px; padding: 15px 16px 16px 19px;
+    background: linear-gradient(180deg, #FFFBF0 0%, #FFF6DF 100%);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 8px 22px rgba(197,155,39,.16);
+  }
+  .perk::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: linear-gradient(180deg, #EDCB6C 0%, #C59B27 100%);
+  }
+  .perk-title { font-size: 17px; font-weight: 900; color: var(--purple-deep); letter-spacing: -.03em; line-height: 1.35; }
+  .perk-chip {
+    display: inline-flex; align-items: center; margin-top: 6px; padding: 3px 10px; border-radius: 999px;
+    background: linear-gradient(180deg, #EDCB6C 0%, #C59B27 100%); color: #2A1B04;
+    font-size: 11.5px; font-weight: 900; letter-spacing: -.015em; line-height: 1.3;
+    box-shadow: 0 3px 9px rgba(197,155,39,.28);
+  }
+  .perk-lead { margin-top: 9px; font-size: 13px; font-weight: 700; color: #4A3B10; line-height: 1.6; letter-spacing: -.02em; word-break: keep-all; }
+  .perk-lead b { color: var(--purple); font-weight: 900; }
+  .perk-box { margin-top: 10px; padding: 11px 12px 12px; border-radius: 14px; background: #fff; border: 1.5px solid #E6D2A0; }
+  .perk-box-t { font-size: 13px; font-weight: 800; color: var(--purple-deep); line-height: 1.55; letter-spacing: -.02em; word-break: keep-all; }
+  .perk-row { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #E6D2A0; }
+  .perk-row .k { display: block; font-size: 11.5px; font-weight: 800; color: #8A6408; letter-spacing: -.01em; line-height: 1.45; }
+  .perk-row .v { display: block; margin-top: 1px; font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.45; word-break: keep-all; }
+  .perk-row .v b { color: var(--purple); font-weight: 900; }
+  .perk-row .v small { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
+
   /* Proof (1호점 실제 운영 보기) */
   .card.proof { border-color: var(--gold); background: linear-gradient(180deg, #FFFBF0 0%, #FFFFFF 48%, #FAF6FF 100%); box-shadow: 0 8px 22px rgba(197,155,39,.18); }
   .chip.live { background: linear-gradient(180deg, #EE6246 0%, #D6402A 100%); box-shadow: 0 3px 9px rgba(214,64,42,.28); }
@@ -401,6 +451,12 @@
 
   <main class="content">
 
+    <!-- 어필 배너: 전화 응대 부담 0 -->
+    <section class="appeal" aria-label="전화 응대 부담 없음">
+      <div class="appeal-eyebrow">📞 일일이 전화 안 받아도 OK!</div>
+      <div class="appeal-title">고객이 5페이지 체크박스로 보낸 견적서를 확인한 뒤, 편할 때 상담 전화 1통만 하시면 됩니다.</div>
+    </section>
+
     <!-- 1호점 실제 운영 보기 -->
     <section class="card proof" aria-label="위즈영 1호점 실제 운영 보기">
       <div class="card-head">
@@ -478,30 +534,7 @@
       </div>
     </section>
 
-    <!-- Section 1 -->
-    <section class="card" aria-label="1년 약정 시 월 정액">
-      <div class="card-head">
-        <div class="card-title">1년 약정 시</div>
-        <div class="chip soft">한 달 기준 · VAT 별도</div>
-      </div>
-      <div class="plan hot">
-        <div class="plan-title">블로그 + 인스타 관리 (월 15건)</div>
-        <div class="plan-price"><span class="u">월</span><span class="n grad">33</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
-        <div class="plan-sub">맞춤 5페이지 앱 제공 · <span class="ex">동네/업종 1곳 독점</span><br /><span class="ex">30만 + 앱 관리비 3만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
-      </div>
-      <div class="plan">
-        <div class="plan-title">인스타 단독 관리 (월 15건)</div>
-        <div class="plan-price"><span class="u">월</span><span class="n">22</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
-        <div class="plan-sub">1장 압축 견적/예약 앱 제공<br /><span class="ex">20만 + 앱 관리비 2만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
-      </div>
-      <div class="plan">
-        <div class="plan-title">블로그 단독 관리 (월 15건)</div>
-        <div class="plan-price"><span class="u">월</span><span class="n">22</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
-        <div class="plan-sub">1장 압축 견적/예약 앱 제공<br /><span class="ex">20만 + 앱 관리비 2만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
-      </div>
-    </section>
-
-    <!-- Section 2 -->
+    <!-- STEP 1 · 맨 위: 앱 제작 + 블로그·인스타 관리 (첫 달 무조건 70만 원) -->
     <section class="card gold" aria-label="앱 제작 + 블로그·인스타 관리">
       <div class="card-head">
         <div class="card-title">앱 제작 <span class="g">+</span> 블로그·인스타 관리</div>
@@ -516,14 +549,37 @@
         <span class="vat-badge">모든 금액 VAT 별도</span>
       </div>
       <div class="deal-main">
-        <div class="deal-first"><span class="u">첫 달</span> 70<span class="w">만 원</span></div>
+        <div class="deal-first"><span class="u">첫 달 무조건</span> 70<span class="w">만 원</span></div>
         <div class="deal-arrow">→</div>
         <div class="deal-next">2개월차부터 <b>월 33만 원</b></div>
       </div>
       <div class="deal-vat"><span class="ex">앱 관리비 3만 포함</span> · 언제든 추가 내용·사진 수정 가능 · <b>VAT 별도</b></div>
     </section>
 
-    <!-- Section 3 -->
+    <!-- STEP 2 · 중간: 2개월차부터 월 관리 (1년 약정 · 월 15건) -->
+    <section class="card" aria-label="1년 약정 시 월 정액">
+      <div class="card-head">
+        <div class="card-title">2개월차부터 월 관리</div>
+        <div class="chip soft">1년 약정 · VAT 별도</div>
+      </div>
+      <div class="plan hot">
+        <div class="plan-title">블로그 + 인스타 관리 (월 15건)</div>
+        <div class="plan-price"><span class="u">월</span><span class="n grad">33</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
+        <div class="plan-sub">맞춤 5페이지 앱 제공 · <span class="ex">동네/업종 1곳 독점</span><br /><span class="ex">30만 + 앱 관리비 3만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
+      </div>
+      <div class="plan">
+        <div class="plan-title">인스타 단독 관리 (월 15건)</div>
+        <div class="plan-price"><span class="u">월</span><span class="n">22</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
+        <div class="plan-sub">맞춤 5페이지 앱 제공<br /><span class="ex">20만 + 앱 관리비 2만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
+      </div>
+      <div class="plan">
+        <div class="plan-title">블로그 단독 관리 (월 15건)</div>
+        <div class="plan-price"><span class="u">월</span><span class="n">22</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
+        <div class="plan-sub">맞춤 5페이지 앱 제공<br /><span class="ex">20만 + 앱 관리비 2만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
+      </div>
+    </section>
+
+    <!-- 선택 옵션 · 맨 아래: 앱 제작만 (1회성 단독) -->
     <section class="card" aria-label="앱 제작만">
       <div class="card-head">
         <div class="card-title">앱 제작만</div>
@@ -539,6 +595,24 @@
         <span class="vat-badge">VAT 별도</span>
       </div>
       <div class="solo-sub"><b>전용 1분 견적/예약 앱 + 구글 폼/시트/Gmail 직통 알림 세팅</b> · 포스팅 관리 미포함 · 선택 앱 수정·관리비 월 3만 원</div>
+    </section>
+
+    <!-- 🎁 입점 사장님 특별 혜택 (위즈영 본점 물량 우선 배정) -->
+    <section class="perk" aria-label="입점 사장님 특별 혜택">
+      <div class="perk-title">🎁 입점 사장님 특별 혜택</div>
+      <div class="perk-chip">위즈영 본점 물량 우선 배정</div>
+      <div class="perk-lead">사장님 전용 앱은 매칭 앱이 아닌 <b>단독 앱</b>입니다. 사장님 전용 앱으로 직접 접수된 고객 문의는 <b>중개 수수료 0원</b>!</div>
+      <div class="perk-box">
+        <div class="perk-box-t">🎁 입점 특전: 위즈영 본점으로 접수되는 청소 일감 발생 시, 입점 가입 사장님들께 우선 배정해 드립니다.</div>
+        <div class="perk-row">
+          <span class="k">본점 매칭 기준 단가</span>
+          <span class="v"><b>일반청소 14,000원</b> / <b>프리미엄 20,000~25,000원</b> <small>(평당 기준)</small></span>
+        </div>
+        <div class="perk-row">
+          <span class="k">매칭 수수료</span>
+          <span class="v">본점 배정 매칭 건에 한해 <b>매칭 수수료 20%</b> 적용</span>
+        </div>
+      </div>
     </section>
 
     <!-- Steps -->
