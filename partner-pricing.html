@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#4A1D96" />
 <title>위즈영 온라인 사무실 | 입점 가격표</title>
-<meta name="description" content="수수료 0원 · 전 업종 1분 견적/예약 앱 + 월 15건 SNS/블로그 관리. 위즈영 온라인 사무실 입점 가격표 — 어려운 소상공인·사업자분들을 위한 거품 없는 광고·앱 대행 서비스." />
+<meta name="description" content="수수료 0원 · 전 업종 1분 견적/예약 앱 + 월 15건 SNS/블로그 관리. 위즈영 온라인 사무실 입점 가격표 — 어려운 소상공인·사업자분들을 위한 거품 없는 광고·앱 대행 서비스. (모든 금액 부가세 별도)" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="위즈영" />
 <meta property="og:locale" content="ko_KR" />
@@ -123,7 +123,7 @@
   .chip.soft { background: #F1EAFE; color: var(--purple); border: 1.5px solid #DCCDFB; }
 
   /* Plan rows */
-  .plan { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 0; }
+  .plan { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; column-gap: 10px; row-gap: 3px; padding: 11px 0; }
   .plan + .plan { border-top: 1.5px solid #EFE9DC; }
   .plan.hot {
     background: linear-gradient(90deg, #F3ECFF 0%, #FBF7FF 100%);
@@ -132,13 +132,14 @@
     margin-bottom: 4px;
   }
   .plan + .plan.hot { border-top: 1.5px solid #D9C8FA; }
-  .plan-main { min-width: 0; }
-  .plan-title { font-size: 16px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; color: var(--ink); }
+  .plan-title { grid-column: 1; grid-row: 1; min-width: 0; font-size: 16px; font-weight: 800; letter-spacing: -.025em; line-height: 1.3; color: var(--ink); }
   .plan.hot .plan-title { color: var(--purple-deep); font-size: 16.5px; }
-  .plan-sub { margin-top: 3px; font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.4; letter-spacing: -.01em; }
+  .plan-sub { grid-column: 1 / -1; grid-row: 2; font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.45; letter-spacing: -.01em; }
   .plan.hot .plan-sub { color: #5A4A82; font-weight: 600; }
   .plan-sub .ex { color: #8A6408; font-weight: 800; }
-  .plan-price { flex: none; text-align: right; white-space: nowrap; font-weight: 900; color: var(--purple); letter-spacing: -.035em; line-height: 1.05; }
+  .plan-price { grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; font-weight: 900; color: var(--purple); letter-spacing: -.035em; line-height: 1.05; }
+  .plan-price .vat { display: block; margin-top: 2px; font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: -.01em; line-height: 1.15; }
+  .plan.hot .plan-price .vat { color: #5A4A82; }
   .plan-price .u { font-size: 14px; font-weight: 800; margin-right: 2px; }
   .plan-price .n { font-size: 25px; }
   .plan-price .w { font-size: 14.5px; font-weight: 800; margin-left: 3px; }
@@ -170,6 +171,14 @@
     box-shadow: 0 5px 14px rgba(214,64,42,.32);
   }
   .deal-main { margin-top: 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+  .deal-vat { margin-top: 6px; font-size: 12px; font-weight: 600; color: #5A4A82; line-height: 1.45; letter-spacing: -.01em; }
+  .deal-vat .ex { color: #8A6408; font-weight: 800; }
+  .deal-vat b { color: #7A5A0C; font-weight: 800; }
+  .vat-badge {
+    display: inline-flex; align-items: center;
+    padding: 4px 10px; border-radius: 999px; border: 1.5px solid #D9C28A; background: #FFF9E8;
+    color: #7A5A0C; font-size: 11.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; white-space: nowrap;
+  }
   .deal-first { font-size: 30px; font-weight: 900; color: var(--purple); letter-spacing: -.035em; line-height: 1.05; white-space: nowrap; }
   .deal-first .u { font-size: 15px; font-weight: 800; margin-right: 3px; }
   .deal-first .w { font-size: 16px; margin-left: 3px; }
@@ -286,6 +295,7 @@
     <div class="hero-badges">
       <span class="badge gold"><span class="dot"></span>동네·업종 1곳 독점 입점</span>
       <span class="badge line"><span class="dot"></span>전국 · 모든 업종 환영</span>
+      <span class="badge line"><span class="dot"></span>모든 금액 VAT 별도</span>
     </div>
   </section>
 
@@ -295,28 +305,22 @@
     <section class="card" aria-label="1년 약정 시 월 정액">
       <div class="card-head">
         <div class="card-title">1년 약정 시</div>
-        <div class="chip soft">한 달 기준 · 월 15건</div>
+        <div class="chip soft">한 달 기준 · VAT 별도</div>
       </div>
       <div class="plan hot">
-        <div class="plan-main">
-          <div class="plan-title">블로그 + 인스타 관리 (월 15건)</div>
-          <div class="plan-sub">맞춤 5페이지 앱 제공<br /><span class="ex">동네/업종 1곳 독점</span></div>
-        </div>
-        <div class="plan-price"><span class="u">월</span><span class="n grad">30</span><span class="w">만 원</span></div>
+        <div class="plan-title">블로그 + 인스타 관리 (월 15건)</div>
+        <div class="plan-price"><span class="u">월</span><span class="n grad">33</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
+        <div class="plan-sub">맞춤 5페이지 앱 제공 · <span class="ex">동네/업종 1곳 독점</span><br /><span class="ex">30만 + 앱 관리비 3만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
       </div>
       <div class="plan">
-        <div class="plan-main">
-          <div class="plan-title">인스타 단독 관리 (월 15건)</div>
-          <div class="plan-sub">1장 압축 견적/예약 앱 제공</div>
-        </div>
-        <div class="plan-price"><span class="u">월</span><span class="n">20</span><span class="w">만 원</span></div>
+        <div class="plan-title">인스타 단독 관리 (월 15건)</div>
+        <div class="plan-price"><span class="u">월</span><span class="n">22</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
+        <div class="plan-sub">1장 압축 견적/예약 앱 제공<br /><span class="ex">20만 + 앱 관리비 2만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
       </div>
       <div class="plan">
-        <div class="plan-main">
-          <div class="plan-title">블로그 단독 관리 (월 15건)</div>
-          <div class="plan-sub">1장 압축 견적/예약 앱 제공</div>
-        </div>
-        <div class="plan-price"><span class="u">월</span><span class="n">20</span><span class="w">만 원</span></div>
+        <div class="plan-title">블로그 단독 관리 (월 15건)</div>
+        <div class="plan-price"><span class="u">월</span><span class="n">22</span><span class="w">만 원</span><span class="vat">VAT 별도</span></div>
+        <div class="plan-sub">1장 압축 견적/예약 앱 제공<br /><span class="ex">20만 + 앱 관리비 2만</span> · 언제든 추가 내용·사진 앱 수정 가능</div>
       </div>
     </section>
 
@@ -328,29 +332,32 @@
       </div>
       <div class="deal-head">
         <span class="start-badge">첫 스타트 기존 사장님</span>
-        <div class="deal-old">정가 <s>90만 원</s> <span class="note">(앱 60만 + 첫 달 관리 30만)</span></div>
+        <div class="deal-old">정가 <s>90만 원</s> <span class="note">(앱 60만 + 첫 달 관리 30만 · VAT 별도)</span></div>
       </div>
       <div class="deal-tags">
         <span class="save-badge">20만 원 할인</span>
+        <span class="vat-badge">모든 금액 VAT 별도</span>
       </div>
       <div class="deal-main">
         <div class="deal-first"><span class="u">첫 달</span> 70<span class="w">만 원</span></div>
         <div class="deal-arrow">→</div>
-        <div class="deal-next">2개월차부터 <b>월 30만 원</b></div>
+        <div class="deal-next">2개월차부터 <b>월 33만 원</b></div>
       </div>
+      <div class="deal-vat"><span class="ex">앱 관리비 3만 포함</span> · 언제든 추가 내용·사진 수정 가능 · <b>VAT 별도</b></div>
     </section>
 
     <!-- Section 3 -->
     <section class="card" aria-label="앱 제작만">
       <div class="card-head">
         <div class="card-title">앱 제작만</div>
-        <div class="chip soft">1회성 단독</div>
+        <div class="chip soft">1회성 단독 · VAT 별도</div>
       </div>
       <div class="solo-line">
         <div class="solo-price">60<span class="w">만 원</span></div>
         <div class="solo-cash">(일시불)</div>
+        <span class="vat-badge">VAT 별도</span>
       </div>
-      <div class="solo-sub"><b>전용 1분 견적/예약 앱 + 구글 폼/시트/Gmail 직통 알림 세팅</b> · 포스팅 관리 미포함</div>
+      <div class="solo-sub"><b>전용 1분 견적/예약 앱 + 구글 폼/시트/Gmail 직통 알림 세팅</b> · 포스팅 관리 미포함 · 선택 앱 수정·관리비 월 3만 원</div>
     </section>
 
     <!-- Steps -->
@@ -382,10 +389,10 @@
         📱 실제 작동 앱 샘플 체험하기 (위즈영 1호점)
       </a>
       <a class="btn-tel" href="tel:01058704861">📞 전화 문의 010-5870-4861</a>
-      <div class="cta-note">입점·제작 문의: 010-5870-4861 · 상담은 편하게, 부담 없이.</div>
+      <div class="cta-note">※ 모든 금액은 부가세(VAT) 별도 기준입니다.<br />입점·제작 문의: 010-5870-4861 · 상담은 편하게, 부담 없이.</div>
     </section>
 
-    <div class="footer-note">위즈영 온라인 사무실 · 입점 가격표</div>
+    <div class="footer-note">위즈영 온라인 사무실 · 입점 가격표 · VAT 별도</div>
   </main>
 
   <!-- Fixed bottom CTA -->
