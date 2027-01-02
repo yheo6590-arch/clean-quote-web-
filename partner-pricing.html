@@ -246,6 +246,27 @@
   .proof-btn.insta .go { color: #DD2A7B; }
   .proof-btn:active { transform: translateY(1px); }
 
+  /* 입점 현황 (전국 지점 목록) */
+  .branch-list { display: flex; flex-direction: column; gap: 8px; }
+  .branch { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: 16px; border: 1.5px solid #E6DCC8; background: #FCFAF5; }
+  .branch.live { border-color: var(--gold); background: linear-gradient(90deg, #FFF8E6 0%, #FFFFFF 100%); box-shadow: inset 4px 0 0 var(--gold); }
+  .branch-no { flex: none; min-width: 56px; text-align: center; padding: 5px 8px; border-radius: 10px; font-size: 13px; font-weight: 900; letter-spacing: -.02em; line-height: 1.2; white-space: nowrap; }
+  .branch.live .branch-no { background: var(--purple); color: #fff; }
+  .branch.open .branch-no { background: #F1EAFE; color: var(--purple); border: 1.5px dashed #C9AFF8; }
+  .branch-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .branch-name { font-size: 15px; font-weight: 900; color: var(--purple-deep); letter-spacing: -.025em; line-height: 1.3; }
+  .branch-tag { display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 999px; background: #FBF0D2; color: #7A5A0C; font-size: 11px; font-weight: 800; vertical-align: middle; letter-spacing: -.01em; }
+  .branch-status { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+  .branch.live .branch-status { color: #B3321E; }
+  .branch.open .branch-status { color: var(--purple); }
+  .branch-status .sdot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .branch.live .branch-status .sdot { background: #D6402A; }
+  .branch.open .branch-status .sdot { background: var(--gold); }
+  .branch-note { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; line-height: 1.4; }
+  .branch-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+  .branch-links a { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: #fff; border: 1.5px solid #DCCDFB; color: var(--purple); font-size: 12px; font-weight: 800; text-decoration: none; letter-spacing: -.01em; line-height: 1.2; }
+  .branch-links a:active { background: #F1EAFE; }
+
   /* Recruit banner (2·3호점 선착순 모집) */
   .recruit {
     position: relative; overflow: hidden;
@@ -402,6 +423,57 @@
           <span class="tx"><b>1호점 네이버 블로그</b><small>blog.naver.com/wizyoung0</small></span>
           <span class="go" aria-hidden="true">→</span>
         </a>
+      </div>
+    </section>
+
+    <!-- 🏢 전국 입점 현황 — 입점 업체가 생길 때만 실제 업체명으로 추가 (가짜 업체명 금지) -->
+    <section class="card branches" aria-label="전국 입점 현황">
+      <div class="card-head">
+        <div class="card-title">🏢 전국 입점 현황</div>
+        <div class="chip soft">2·3호점 모집 중</div>
+      </div>
+      <div class="branch-list">
+        <!-- 1호점: 실제 운영 중 -->
+        <div class="branch live">
+          <div class="branch-no">1호점</div>
+          <div class="branch-info">
+            <div class="branch-name">위즈영 (본진)<span class="branch-tag">입주·이사청소</span></div>
+            <div class="branch-status"><span class="sdot" aria-hidden="true"></span>운영 중</div>
+            <div class="branch-links">
+              <a href="https://yheo6590-arch.github.io/clean-quote-web-/" target="_blank" rel="noopener">앱</a>
+              <a href="https://www.instagram.com/wizyoung_clean/" target="_blank" rel="noopener">인스타</a>
+              <a href="https://blog.naver.com/wizyoung0" target="_blank" rel="noopener">블로그</a>
+            </div>
+          </div>
+        </div>
+        <!-- ▼ 실제 입점 업체가 생기면 아래 'open' 행을 복제해 아래 4곳만 바꿔 주세요. (가짜 업체명 절대 금지)
+        <div class="branch live">
+          <div class="branch-no">[N호점]</div>
+          <div class="branch-info">
+            <div class="branch-name">[업체명]<span class="branch-tag">[지역·업종]</span></div>
+            <div class="branch-status"><span class="sdot" aria-hidden="true"></span>운영 중</div>
+            <div class="branch-links">
+              <a href="[앱 주소]" target="_blank" rel="noopener">앱</a>
+              <a href="[인스타 주소]" target="_blank" rel="noopener">인스타</a>
+              <a href="[블로그 주소]" target="_blank" rel="noopener">블로그</a>
+            </div>
+          </div>
+        </div>
+        -->
+        <div class="branch open">
+          <div class="branch-no">2호점</div>
+          <div class="branch-info">
+            <div class="branch-status"><span class="sdot" aria-hidden="true"></span>선착순 모집 중</div>
+            <div class="branch-note">원하시는 지역·업종 1곳 독점</div>
+          </div>
+        </div>
+        <div class="branch open">
+          <div class="branch-no">3호점</div>
+          <div class="branch-info">
+            <div class="branch-status"><span class="sdot" aria-hidden="true"></span>선착순 모집 중</div>
+            <div class="branch-note">원하시는 지역·업종 1곳 독점</div>
+          </div>
+        </div>
       </div>
     </section>
 
