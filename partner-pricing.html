@@ -105,6 +105,22 @@
   .badge.gold .dot { background: #3A106F; }
   .badge.line .dot { background: #EE6246; }
 
+  /* ── Hero recruit ribbon (2·3호점 모집) ── */
+  .hero-recruit {
+    position: relative; z-index: 1;
+    margin-top: 14px;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 12px; border-radius: 14px; text-align: center;
+    background: linear-gradient(180deg, #F06A4E 0%, #D6402A 100%);
+    color: #fff; font-size: 16px; font-weight: 900; letter-spacing: -.025em; line-height: 1.25;
+    box-shadow: 0 8px 20px rgba(214,64,42,.38), inset 0 0 0 1.5px rgba(255,255,255,.24);
+    animation: recruitGlow 2.2s ease-in-out infinite;
+  }
+  @keyframes recruitGlow {
+    0%, 100% { box-shadow: 0 8px 20px rgba(214,64,42,.38), inset 0 0 0 1.5px rgba(255,255,255,.24); }
+    50% { box-shadow: 0 8px 26px rgba(238,98,70,.64), inset 0 0 0 1.5px rgba(255,255,255,.45); }
+  }
+
   /* ── Content ── */
   .content { padding: 16px 16px 0; display: flex; flex-direction: column; gap: 14px; }
   .card {
@@ -193,6 +209,66 @@
   .solo-cash { font-size: 14px; font-weight: 700; color: var(--muted); }
   .solo-sub { margin-top: 7px; font-size: 13px; font-weight: 500; color: #554D66; line-height: 1.5; letter-spacing: -.015em; }
   .solo-sub b { color: var(--purple); font-weight: 800; }
+
+  /* Proof (1호점 실제 운영 보기) */
+  .card.proof { border-color: var(--gold); background: linear-gradient(180deg, #FFFBF0 0%, #FFFFFF 48%, #FAF6FF 100%); box-shadow: 0 8px 22px rgba(197,155,39,.18); }
+  .chip.live { background: linear-gradient(180deg, #EE6246 0%, #D6402A 100%); box-shadow: 0 3px 9px rgba(214,64,42,.28); }
+  .proof-sub { font-size: 13px; font-weight: 600; color: #554D66; line-height: 1.55; letter-spacing: -.02em; margin: -2px 0 10px; }
+  .proof-sub b { color: var(--purple); font-weight: 800; }
+  .proof-links { display: flex; flex-direction: column; gap: 8px; }
+  .proof-btn {
+    display: flex; align-items: center; gap: 10px;
+    min-height: 56px; padding: 9px 12px; border-radius: 16px; text-decoration: none;
+    border: 1.5px solid transparent;
+  }
+  .proof-btn .ico {
+    flex: none; width: 38px; height: 38px; border-radius: 12px;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1;
+  }
+  .proof-btn .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .proof-btn .tx b { font-size: 15px; font-weight: 800; letter-spacing: -.025em; line-height: 1.25; }
+  .proof-btn .tx small { font-size: 11.5px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+  .proof-btn .go { flex: none; font-size: 17px; font-weight: 900; line-height: 1; }
+  .proof-btn.app {
+    background: linear-gradient(180deg, #5B25C4 0%, #4A1D96 100%); color: #fff;
+    box-shadow: 0 8px 18px rgba(74,29,150,.26);
+  }
+  .proof-btn.app .ico { background: rgba(255,255,255,.16); }
+  .proof-btn.app .tx small { color: #DCCDFB; }
+  .proof-btn.app .go { color: var(--gold-hi); }
+  .proof-btn.ig { background: #fff; border-color: #F2C3B5; color: var(--purple-deep); box-shadow: 0 4px 12px rgba(214,64,42,.08); }
+  .proof-btn.ig .ico { background: #FDEBE6; }
+  .proof-btn.ig .tx small { color: #9A7A70; }
+  .proof-btn.ig .go { color: var(--coral); }
+  .proof-btn.blog { background: #FFFDF6; border-color: #E4CF96; color: var(--purple-deep); box-shadow: 0 4px 12px rgba(197,155,39,.10); }
+  .proof-btn.blog .ico { background: #FBF0D2; }
+  .proof-btn.blog .tx small { color: #8A7A50; }
+  .proof-btn.blog .go { color: #B8871A; }
+  .proof-btn:active { transform: translateY(1px); }
+
+  /* Recruit banner (2·3호점 선착순 모집) */
+  .recruit {
+    position: relative; overflow: hidden;
+    border-radius: 20px; padding: 15px 16px 16px; color: #fff;
+    background:
+      radial-gradient(190px 130px at 100% 0%, rgba(232,197,102,.32), rgba(232,197,102,0) 70%),
+      linear-gradient(135deg, #D6402A 0%, #AD2C1A 100%);
+    box-shadow: 0 10px 24px rgba(214,64,42,.26);
+  }
+  .recruit-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4);
+    font-size: 12px; font-weight: 900; letter-spacing: -.01em; line-height: 1.25; color: #FFE9B0;
+  }
+  .recruit-eyebrow .rdot { width: 7px; height: 7px; border-radius: 50%; background: #FFD766; animation: livePulse 1.6s ease-out infinite; }
+  @keyframes livePulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,215,102,.7); }
+    70% { box-shadow: 0 0 0 7px rgba(255,215,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,215,102,0); }
+  }
+  .recruit-title { margin-top: 9px; font-size: 19px; font-weight: 900; letter-spacing: -.03em; line-height: 1.3; color: #fff; }
+  .recruit-sub { margin-top: 5px; font-size: 13px; font-weight: 600; line-height: 1.58; letter-spacing: -.02em; color: #FFE6DA; }
+  .recruit-sub b { color: #FFE08A; font-weight: 800; }
 
   /* Steps */
   .steps-wrap {
@@ -292,6 +368,7 @@
       <span><span class="mk">·</span> 전 업종 <span class="hl">1분 견적/예약 앱</span></span>
       <span><span class="mk">+</span> 월 15건 <span class="hl">SNS/블로그 관리</span></span>
     </div>
+    <div class="hero-recruit">🚀 2호점 · 3호점 선착순 입점 모집 중</div>
     <div class="hero-badges">
       <span class="badge gold"><span class="dot"></span>동네·업종 1곳 독점 입점</span>
       <span class="badge line"><span class="dot"></span>전국 · 모든 업종 환영</span>
@@ -300,6 +377,32 @@
   </section>
 
   <main class="content">
+
+    <!-- 1호점 실제 운영 보기 -->
+    <section class="card proof" aria-label="위즈영 1호점 실제 운영 보기">
+      <div class="card-head">
+        <div class="card-title">🏆 위즈영 1호점 실제 운영 보기</div>
+        <div class="chip live">운영 중</div>
+      </div>
+      <div class="proof-sub">말로만이 아니라, <b>지금 이대로 돌아가는 1호점</b>을 직접 확인해 보세요.</div>
+      <div class="proof-links">
+        <a class="proof-btn app" href="https://yheo6590-arch.github.io/clean-quote-web-/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">📱</span>
+          <span class="tx"><b>1호점 견적 앱 체험</b><small>실제 작동하는 1분 견적 앱 · 바로 체험</small></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="proof-btn ig" href="https://www.instagram.com/wizyoung_clean/" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">📸</span>
+          <span class="tx"><b>1호점 인스타 @wizyoung_clean</b><small>instagram.com/wizyoung_clean</small></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+        <a class="proof-btn blog" href="https://blog.naver.com/tosca11" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">📝</span>
+          <span class="tx"><b>1호점 네이버 블로그</b><small>blog.naver.com/tosca11</small></span>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
 
     <!-- Section 1 -->
     <section class="card" aria-label="1년 약정 시 월 정액">
@@ -381,6 +484,13 @@
     <!-- Industries -->
     <section class="kinds" aria-label="가능 업종">
       청소 · 에어컨 · 줄눈 · 인테리어 · 이사 · 음식점 · 카페 · 미용실 · 학원 · 공방 · 정비 · 숙박 등 <b>전 업종 가능</b>
+    </section>
+
+    <!-- Recruit: 2·3호점 선착순 모집 -->
+    <section class="recruit" aria-label="2·3호점 입점 모집">
+      <div class="recruit-eyebrow"><span class="rdot"></span>선착순 입점 접수 중</div>
+      <div class="recruit-title">🚀 2호점 · 3호점 선착순 입점 모집 중</div>
+      <div class="recruit-sub">동네·업종 <b>1곳 독점</b> 입점 — 내 지역이 먼저 채워지면 그 지역은 마감됩니다.<br />1호점처럼 <b>전용 1분 견적 앱 + 월 15건 SNS·블로그</b>를 시작하세요.</div>
     </section>
 
     <!-- CTA -->
