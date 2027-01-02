@@ -94,6 +94,16 @@
   .kicker { font-size: 13px; font-weight: 700; color: var(--accent); margin: 0 0 6px; }
   h1 { font-size: 24px; line-height: 1.32; letter-spacing: -0.02em; margin: 0 0 8px; font-weight: 800; }
   .sub { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0 0 20px; }
+  .trust-strip {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px;
+  }
+  .trust-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 6px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 12px; font-weight: 700; line-height: 1.2;
+    border: 1px solid #dfd3fa;
+  }
   .group-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 18px 0 8px; }
   .list { display: flex; flex-direction: column; gap: 10px; }
   .opt {
@@ -476,6 +486,11 @@ function render() {
     view.innerHTML = `
       <h1>어떤 청소가 필요하세요?</h1>
       <p class="sub">해당하는 서비스를 골라주세요.</p>
+      <div class="trust-strip" aria-label="위즈영 3대 약속">
+        <span class="trust-chip">📵 광고 전화 0통</span>
+        <span class="trust-chip">🛡️ 10년+ 현업 검증 팀</span>
+        <span class="trust-chip">💬 현장 상황에 맞는 합리적 추가금 안내</span>
+      </div>
       <div class="group-title">입주·이사청소</div>
       <div class="list">
         ${optCard("service","입주이사청소","🏠","입주이사청소","방 2개 이상 · 아파트/빌라 등")}
